@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blue & Grey Helper - System Test</title>
+    <style>
+        body {
+            font-family: monospace;
+            padding: 20px;
+            background: #121213;
+            color: #fff;
+        }
+        .test { margin: 10px 0; padding: 10px; background: #1E1E1F; border-left: 4px solid #666; }
+        .pass { border-color: #6AAF64; }
+        .fail { border-color: #C9393D; }
+        .warn { border-color: #C9B458; }
+        h1 { color: #5E4FA2; }
+    </style>
+</head>
+<body>
+    <h1>🎵 Blue & Grey Helper - System Test</h1>
+    <div id="results"></div>
+
+    <!-- Supabase Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        const results = document.getElementById('results');
+
+        function test(name, condition, details = '') {
+            const div = document.createElement('div');
+            div.className = 'test ' + (condition ? 'pass' : 'fail');
+            div.innerHTML = `
+                <strong>${condition ? '✓' : '✗'} ${name}</strong>
+                ${details ? `<br><small>${details}</small>` : ''}
+            `;
+            results.appendChild(div);
+            return condition;
+        }
+
+        function warn(name, details) {
+            const div = document.createElement('div');
+            div.className = 'test warn';
+            div.innerHTML = `<strong>⚠ ${name}</strong><br><small>${details}</small>`;
+            results.appendChild(div);
+        }
+
+        // Run tests
+        console.log('Running system tests...');
+
+        // Test 1: Supabase library
+        test('Supabase library loaded', typeof window.supabase !== 'undefined',
+            typeof window.supabase !== 'undefined' ? 'window.supabase is available' : 'CDN not loaded');
+
+        // Test 2: Supabase can create client
+        let canCreateClient = false;
+        try {
+            if (window.supabase) {
+                const testClient = window.supabase.createClient(
+                    'https://test.supabase.co',
+                    'test-key'
+                );
+                canCreateClient = true;
+            }
+        } catch (e) {
+            console.error('Supabase client creation error:', e);
+        }
+        test('Supabase can create client', canCreateClient);
+
+        // Test 3: localStorage available
+        let storageWorks = false;
+        try {
+            localStorage.setItem('test', 'test');
+            storageWorks = localStorage.getItem('test') === 'test';
+            localStorage.removeItem('test');
+        } catch (e) {}
+        test('localStorage available', storageWorks);
+
+        // Test 4: Check if main app files exist
+        async function checkFiles() {
+            const files = [
+                'js/utils.js',
+                'js/storage.js',
+                'js/supabase.js',
+                'js/wordList.js',
+                'js/solver.js',
+                'js/gameState.js',
+                'js/ui.js',
+                'js/app.js',
+                'css/style.css',
+                'css/grid.css',
+                'css/keyboard.css'
+            ];
+
+            for (const file of files) {
+                try {
+                    const response = await fetch(file, { method: 'HEAD' });
+                    test(`File exists: ${file}`, response.ok);
+                } catch (e) {
+                    test(`File exists: ${file}`, false, e.message);
+                }
+            }
+
+            // Summary
+            warn('Next Step', 'If all tests pass, open index.html to test the full application');
+        }
+
+        checkFiles();
+    </script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(while read word)",
+      "Bash(do len=$#word)",
+      "Bash(if [ $len -ne 5 ])",
+      "Bash(then echo \"$word \\(length: $len\\)\")",
+      "Bash(fi)",
+      "Bash(done)",
+      "Bash(python:*)",
+      "Bash(for id in closeHelpModal feedbackSection feedbackTiles gameGrid guessInput helpBtn helpModal newGameBtn otherSuggestions primarySuggestion remainingWords submitFeedbackBtn submitGuessBtn suggestionsSection totalDiscoveries)",
+      "Bash(do grep -q \"id=\"\"$id\"\"\" index.html)",
+      "Bash(echo:*)"
+    ]
+  }
+}

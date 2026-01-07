@@ -1,0 +1,198 @@
+/* Blue & Grey Helper - Game Grid Styles */
+
+.game-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  max-width: 350px;
+  margin: 0 auto;
+}
+
+.grid-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+
+.grid-tile {
+  aspect-ratio: 1;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  background-color: var(--surface-light);
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+
+.grid-tile.empty {
+  background-color: transparent;
+  color: transparent;
+}
+
+/* Feedback States */
+.grid-tile.dark {
+  background-color: var(--dark-absent);
+  border-color: var(--dark-absent);
+  color: var(--text-primary);
+}
+
+.grid-tile.grey {
+  background-color: var(--grey-present);
+  border-color: var(--grey-present);
+  color: var(--text-primary);
+}
+
+.grid-tile.blue {
+  background-color: var(--blue-correct);
+  border-color: var(--blue-correct);
+  color: var(--text-primary);
+}
+
+/* Tile Animations */
+.grid-tile.filled {
+  animation: pop 0.1s ease-in-out;
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.grid-tile.flip {
+  animation: flip 0.6s ease;
+}
+
+@keyframes flip {
+  0% { transform: rotateX(0deg); }
+  50% { transform: rotateX(90deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+/* Feedback Input Tiles */
+.feedback-tiles {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  max-width: 300px;
+  margin: 0 auto 20px;
+}
+
+.feedback-tile {
+  aspect-ratio: 1;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background-color: var(--surface-light);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+  position: relative;
+}
+
+.feedback-tile:hover {
+  transform: scale(1.05);
+  border-color: var(--bts-purple);
+}
+
+.feedback-tile:active {
+  transform: scale(0.95);
+}
+
+/* Feedback tile states (for input) */
+.feedback-tile.dark {
+  background-color: var(--dark-absent);
+  border-color: var(--dark-absent);
+  color: var(--text-primary);
+}
+
+.feedback-tile.grey {
+  background-color: var(--grey-present);
+  border-color: var(--grey-present);
+  color: var(--text-primary);
+}
+
+.feedback-tile.blue {
+  background-color: var(--blue-correct);
+  border-color: var(--blue-correct);
+  color: var(--text-primary);
+}
+
+/* State indicator */
+.feedback-tile::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.3);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.feedback-tile:not(.empty)::after {
+  opacity: 1;
+}
+
+/* Touch feedback for mobile */
+.feedback-tile:active {
+  box-shadow: 0 0 0 3px rgba(94, 79, 162, 0.3);
+}
+
+/* Ensure minimum touch target size on mobile */
+@media (max-width: 480px) {
+  .feedback-tile {
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 1.25rem;
+  }
+
+  .grid-tile {
+    font-size: 1.5rem;
+  }
+
+  .game-grid {
+    max-width: 100%;
+  }
+
+  .feedback-tiles {
+    max-width: 100%;
+    gap: 6px;
+  }
+}
+
+/* Disabled state */
+.grid-tile.disabled,
+.feedback-tile.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Current row highlight */
+.grid-row.current {
+  animation: highlight 0.5s ease-in-out;
+}
+
+@keyframes highlight {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}

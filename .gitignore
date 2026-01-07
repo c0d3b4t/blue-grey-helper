@@ -1,0 +1,48 @@
+# Blue & Grey Helper - Git Ignore
+
+# Environment variables
+.env
+.env.local
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor directories
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Dependencies (if using npm in future)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Build outputs (if added later)
+dist/
+build/
+.next/
+out/
+
+# Vercel
+.vercel
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Cache
+.cache/
+
+# Local test files
+test/local/
+*.test.local.js
